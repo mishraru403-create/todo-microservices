@@ -1,0 +1,43 @@
+package com.rohan.events;
+
+import com.rohan.annotations.ChangeEvent;
+import com.rohan.entities.ToDo;
+import com.rohan.infra.AbstractDomainEvent;
+
+/**
+ * To Do created event
+ *
+ * @author rohan
+ */
+@ChangeEvent(ChangeEvent.Type.CREATION)
+public class TodoCreatedEvent extends AbstractDomainEvent implements TodoChangedEvent {
+
+    private ToDo todo;
+
+    public TodoCreatedEvent(ToDo todo) {
+        this.todo = todo;
+    }
+
+    public TodoCreatedEvent() {
+    }
+
+    public ToDo getTodo() {
+        return todo;
+    }
+
+    public void setTodo(ToDo todo) {
+        this.todo = todo;
+    }
+
+    @Override
+    public int getPriority() {
+        return this.todo.getPriority();
+    }
+
+    @Override
+    public String toString() {
+        return "TodoChangeEvent{" + "todo=" + todo.getDescription() + '}';
+    }
+
+}
+
